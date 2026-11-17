@@ -1,6 +1,28 @@
 [
   {
-    "title": "ReVNM: Learning-Based Visual Navigation from a Remote Camera",
+    "title": "Exploration as Feedback in Model Predictive Path Integral Control",
+    "author": [
+      "Junsei Ito",
+      "Kohei Honda",
+      "Yasuaki Wasa"
+    ],
+    "booktitle": "arXiv",
+    "volume": "",
+    "number": "",
+    "pages": "",
+    "year": "2026",
+    "pdf": "https://arxiv.org/abs/2611.19252",
+    "doi": "",
+    "movie": "",
+    "website": "https://j-ito0625.github.io/exploration-as-feedback/",
+    "code": "",
+    "slide": "",
+    "poster": "",
+    "award": "",
+    "desc": ""
+  },
+  {
+    "title": "ReVNM:Learning-Based Visual Navigation from a Remote Camera",
     "author": [
       "Michikuni Eguchi*",
       "Kohei Honda*",

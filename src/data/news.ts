@@ -6,6 +6,10 @@ export interface NewsEntry {
 
 export const news: NewsEntry[] = [
     {
+        date: "Nov. 2026",
+        html: 'New preprint "<a href="https://arxiv.org/abs/2611.19252" target="_blank" rel="noopener noreferrer">Exploration as Feedback in Model Predictive Path Integral Control</a>" is now available on arXiv.',
+    },
+    {
         date: "Sep. 2026",
         html: 'New preprint "<a href="https://arxiv.org/abs/2609.28976" target="_blank" rel="noopener noreferrer">ReVNM: Learning-Based Visual Navigation from a Remote Camera</a>" is now available on arXiv.',
     },
