@@ -10,6 +10,10 @@ export const news: NewsEntry[] = [
         html: 'New preprint "<a href="https://arxiv.org/abs/2611.19252" target="_blank" rel="noopener noreferrer">Exploration as Feedback in Model Predictive Path Integral Control</a>" is now available on arXiv.',
     },
     {
+        date: "Oct. 2026",
+        html: 'Launched "<a href="https://nu-arc.pages.dev/" target="_blank" rel="noopener noreferrer">NU-ARC (Nagoya University AI and Robotics Community)</a>", a student community for physical AI at Nagoya University, as the faculty representative.',
+    },
+    {
         date: "Sep. 2026",
         html: 'New preprint "<a href="https://arxiv.org/abs/2609.28976" target="_blank" rel="noopener noreferrer">ReVNM: Learning-Based Visual Navigation from a Remote Camera</a>" is now available on arXiv.',
     },
