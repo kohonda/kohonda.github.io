@@ -1,0 +1,111 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "./Hero.astro";
+import Section from "./Section.astro";
+import TimelineItem from "./TimelineItem.astro";
+import ListItem from "./ListItem.astro";
+import { news } from "../data/news";
+import {
+  activities,
+  awards,
+  career,
+  education,
+  grants,
+  invitedTalks,
+  misc,
+  patents,
+  type ListEntry,
+  type TimelineEntry,
+} from "../data/profile";
+import { getLang, newsDateJa, ui } from "../i18n";
+
+const lang = getLang(Astro.url.pathname);
+
+const timelineSections: { title: string; items: TimelineEntry[] }[] = [
+  { title: ui.career[lang], items: career },
+  { title: ui.education[lang], items: education },
+];
+
+const listSections: { title: string; items: ListEntry[] }[] = [
+  { title: ui.grants[lang], items: grants },
+  { title: ui.patent[lang], items: patents },
+  { title: ui.activities[lang], items: activities },
+  { title: ui.misc[lang], items: misc },
+];
+---
+
+<BaseLayout>
+  <Hero />
+
+  <Section title={ui.news[lang]}>
+    <ul class="grid gap-2.5">
+      {
+        news.map((entry) => (
+          <li class="flex gap-4 text-zinc-700">
+            <span class:list={["shrink-0 whitespace-nowrap text-sm leading-relaxed text-zinc-400", lang === "ja" ? "w-24" : "w-20"]}>
+              {lang === "ja" ? newsDateJa(entry.date) : entry.date}
+            </span>
+            <span class="leading-relaxed" set:html={lang === "ja" ? entry.html_ja : entry.html} />
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {
+    timelineSections.map((section) => (
+      <Section title={section.title}>
+        <div class="time-line-container">
+          {section.items.map((item) => (
+            <TimelineItem
+              title={item.title[lang]}
+              subtitle={item.subtitle[lang]}
+              desc={item.desc?.[lang]}
+              url={item.url}
+            />
+          ))}
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section title={ui.awards[lang]}>
+    <ul class="grid gap-2.5">
+      {awards.map((item) => <ListItem url={item.url} pdf={item.pdf}>{item.text[lang]}</ListItem>)}
+    </ul>
+  </Section>
+
+  <Section title={ui.invitedTalks[lang]}>
+    <ul class="grid gap-3">
+      {
+        invitedTalks.map((talk) => (
+          <ListItem url={talk.url}>
+            {talk.kind && (
+              <span class="mr-1.5 rounded bg-accent/8 px-1.5 py-0.5 text-xs font-medium text-accent">
+                {talk.kind[lang]}
+              </span>
+            )}
+            <span class="font-medium text-zinc-900">
+              {lang === "ja" ? `「${talk.title.ja}」` : `"${talk.title.en}"`}
+            </span>
+            <span class="block text-sm text-zinc-500">
+              {talk.event[lang]}, {talk.date[lang]}
+            </span>
+          </ListItem>
+        ))
+      }
+    </ul>
+  </Section>
+
+  {
+    listSections.map((section) => (
+      <Section title={section.title}>
+        <ul class="grid gap-2.5">
+          {section.items.map((item) => (
+            <ListItem url={item.url} pdf={item.pdf}>{item.text[lang]}</ListItem>
+          ))}
+        </ul>
+      </Section>
+    ))
+  }
+</BaseLayout>

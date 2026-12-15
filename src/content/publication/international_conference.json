@@ -1,5 +1,28 @@
 [
   {
+    "title": "Orienteering Problem with Uncertain Time-Varying Rewards: Framework and Benchmark for Everyday Service Robotics",
+    "author": [
+      "Masafumi Endo",
+      "Kohei Honda",
+      "Yuu Jinnai",
+      "Ryo Yonetani"
+    ],
+    "booktitle": "AAAI Conference on Artificial Intelligence (AAAI)",
+    "volume": "",
+    "number": "",
+    "pages": "",
+    "year": "2027 (to appear)",
+    "pdf": "https://arxiv.org/abs/2608.18672",
+    "doi": "",
+    "movie": "",
+    "website": "",
+    "code": "",
+    "slide": "",
+    "poster": "",
+    "award": "",
+    "desc": ""
+  },
+  {
     "title": "Distributed Multi-Vehicle Model Predictive Control with Polygon-aware Collision Avoidance in Constrained Environments",
     "author": [
       "Haruki Kojima",

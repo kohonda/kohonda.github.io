@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "./Section.astro";
+import PublicationItem from "./PublicationItem.astro";
+import { getLang, ui } from "../i18n";
+import type { Publication } from "../types/publication";
+
+import preprint from "../content/publication/preprint.json";
+import internationalJournal from "../content/publication/international_journal.json";
+import internationalConference from "../content/publication/international_conference.json";
+import japaneseJournal from "../content/publication/japanese_journal.json";
+import japaneseConference from "../content/publication/japanese_conference.json";
+import others from "../content/publication/others.json";
+
+const lang = getLang(Astro.url.pathname);
+
+const sections: { label: string; items: Publication[] }[] = [
+  { label: ui.preprint[lang], items: preprint },
+  { label: ui.internationalJournal[lang], items: internationalJournal },
+  { label: ui.internationalConference[lang], items: internationalConference },
+  { label: ui.japaneseJournal[lang], items: japaneseJournal },
+  { label: ui.japaneseConference[lang], items: japaneseConference },
+  { label: ui.others[lang], items: others },
+];
+
+---
+
+<BaseLayout title={`${ui.publications[lang]} | ${lang === "ja" ? "本田 康平" : "Kohei Honda"}`}>
+  <h1 class="text-3xl font-semibold tracking-tight text-zinc-900">{ui.publications[lang]}</h1>
+
+  {
+    sections.map((section) => (
+      <Section title={section.label}>
+        <ul class="grid gap-3">
+          {section.items.map((pub) => (
+            <PublicationItem pub={pub} />
+          ))}
+        </ul>
+      </Section>
+    ))
+  }
+</BaseLayout>
