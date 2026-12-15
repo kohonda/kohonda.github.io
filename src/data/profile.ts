@@ -50,7 +50,7 @@ export const hero = {
         },
     ],
     bio: {
-        en: "I develop planning and control methods for mobile intelligence &mdash; embodied agents that move and act reliably in the real world, from autonomous vehicles to humanoid robots. I am particularly interested in bridging model-based and learning-based approaches, combining the rigor of control theory with the adaptability of machine learning.",
+        en: "From autonomous vehicles to humanoid robots, I study embodied AI that acts quickly and intelligently in the real world. I am particularly interested in bridging model-based and learning-based approaches, combining the rigor of control theory with the adaptability of machine learning.",
         ja: "自動運転車からヒューマノイドロボットまで、実世界で素早く、賢く行動するembodied AIを研究しています。特に、制御理論の厳密さと機械学習の適応性を組み合わせ、モデルベース手法と学習ベース手法の橋渡しをすることに関心があります。",
     } satisfies Localized,
     location: { en: "Nagoya, Japan", ja: "愛知県名古屋市" } satisfies Localized,
