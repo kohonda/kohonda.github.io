@@ -80,11 +80,6 @@ const listSections: { title: string; items: ListEntry[] }[] = [
       {
         invitedTalks.map((talk) => (
           <ListItem url={talk.url}>
-            {talk.kind && (
-              <span class="mr-1.5 rounded bg-accent/8 px-1.5 py-0.5 text-xs font-medium text-accent">
-                {talk.kind[lang]}
-              </span>
-            )}
             <span class="font-medium text-zinc-900">
               {lang === "ja" ? `「${talk.title.ja}」` : `"${talk.title.en}"`}
             </span>

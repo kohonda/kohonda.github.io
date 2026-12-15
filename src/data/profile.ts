@@ -17,8 +17,6 @@ export interface TalkEntry {
     title: Localized;
     event: Localized;
     date: Localized;
-    /** Talk type shown before the title, e.g. keynote */
-    kind?: Localized;
     url?: string;
 }
 
@@ -303,7 +301,6 @@ export const invitedTalks: TalkEntry[] = [
             en: "Foundations and Advances of Model Predictive Control Based on Probabilistic Inference",
             ja: "確率推論に基づくモデル予測制御の基礎と発展",
         },
-        kind: { en: "Keynote", ja: "基調講演" },
         event: {
             en: "CPHS Camp 2025, SICE Control Division Research Committee on Control Systems Enhanced by Human Understanding and Guidance, Hamamatsu",
             ja: "CPHS合宿2025（計測自動制御学会 制御部門 人の理解/誘導で強化される制御システム調査研究会）, ホテルリステル浜名湖",
